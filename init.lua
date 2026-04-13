@@ -20,6 +20,14 @@ vim.pack.add({
     src = 'https://github.com/saghen/blink.cmp',
     version = vim.version.range('1.0'),
   },
+  {
+    src = 'https://github.com/nickjvandyke/opencode.nvim',
+    version = 'v0.7.0',
+  },
+  {
+    src = 'https://github.com/nvim-mini/mini.nvim',
+    branch = 'stable'
+  },
 })
 
 require('plugins.tokyonight')
@@ -27,13 +35,18 @@ require('nvim-treesitter.config').setup({
   ensure_installed = { 'dart' },
   auto_install = true,
   highlight = { enable = true },
-  indent = { enable = true }
+  indent = {
+    enable = true,
+    disable = { 'dart' },
+  }
 })
 require('plugins.gitsigns')
 require('plugins.lualine')
 require('fidget').setup({})
 require('plugins.telescope')
 require('plugins.blink')
+require('plugins.opencode')
+require('mini.pairs').setup()
 
 -- You have to manually build fzfnative using :BuildFzfNative command this works on windows
 vim.api.nvim_create_user_command('BuildFzfNative', function()
@@ -47,3 +60,22 @@ vim.api.nvim_create_user_command('BuildFzfNative', function()
 end, {})
 
 vim.lsp.enable('dartls')
+vim.lsp.enable('gopls')
+
+
+-- Dart Specific Stuff
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'dart',
+  callback = function()
+    vim.opt_local.smartindent = true
+  end,
+})
+
+vim.keymap.set('n', '<leader>rd', function()
+  local file = vim.fn.expand('%')
+  vim.cmd(':w')
+  vim.cmd('split | terminal dart run ' .. file)
+  vim.cmd('startinsert')
+  -- Auto-resize terminal
+  vim.cmd('resize 15')
+end, { desc = 'Run Dart file' })

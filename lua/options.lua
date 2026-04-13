@@ -21,7 +21,7 @@ vim.opt.laststatus = 2 -- always show the statusline
 vim.opt.showcmd = true -- show (partial) command in the last line of the screen
 vim.opt.showmode = true -- show current mode in command line
 vim.opt.signcolumn = "yes" -- always show 2 sign columns
-vim.opt.colorcolumn = "80" -- show column at 80 chars
+-- vim.opt.colorcolumn = "80" -- show column at 80 chars
 vim.opt.updatetime = 200 -- faster update time for cursorhold events
 vim.opt.timeoutlen = 300 -- timeout for mapped sequences (ms)
 vim.opt.splitright = true -- vertical splits open to the right
@@ -85,3 +85,6 @@ vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Move down half a page and keep
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Move up half a page and keep cursor in middle" })
 
 vim.lsp.config('*', { root_markers = { '.git' } })
+vim.o.winborder = "rounded"
+
+vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)

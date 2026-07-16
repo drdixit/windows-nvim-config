@@ -20,7 +20,7 @@ vim.opt.title = true -- show title
 vim.opt.laststatus = 2 -- always show the statusline
 vim.opt.showcmd = true -- show (partial) command in the last line of the screen
 vim.opt.showmode = true -- show current mode in command line
-vim.opt.signcolumn = "yes" -- always show 2 sign columns
+vim.opt.signcolumn = "yes:2" -- always show 2 sign columns
 -- vim.opt.colorcolumn = "80" -- show column at 80 chars
 vim.opt.updatetime = 200 -- faster update time for cursorhold events
 vim.opt.timeoutlen = 300 -- timeout for mapped sequences (ms)
@@ -46,9 +46,8 @@ vim.opt.autoindent = true
 vim.opt.smartindent = false
 vim.opt.cindent = false
 -- Filetype handling (Tree-sitter friendly)
-vim.opt.filetype = "on"           -- Detection
-vim.opt.filetype.indent = "off"   -- No legacy indents
 vim.cmd("filetype plugin on")     -- ftplugins (keymaps/options)
+vim.cmd("filetype indent off")    -- No legacy indents
 
 -- Indentation
 vim.opt.expandtab = true -- convert tabs to spaces
@@ -68,23 +67,4 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-
--- highlight when yanking text
-vim.api.nvim_create_autocmd("TextYankPost", {
-  desc = "Highlight when yanking (copying) text",
-  group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
-  callback = function()
-    vim.hl.on_yank()
-  end,
-})
-
--- Keymaps
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>") -- clear search highlight with esc
-vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
-vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Move down half a page and keep cursor in middle" })
-vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Move up half a page and keep cursor in middle" })
-
-vim.lsp.config('*', { root_markers = { '.git' } })
 vim.o.winborder = "rounded"
-
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)

@@ -39,15 +39,15 @@ vim.opt.backup = false -- disable backup file
 vim.opt.undofile = true -- enable persistent undo
 vim.opt.undodir = os.getenv("HOME") .. "/.nvim/undodir" -- undo directory path
 
--- TREESITTER SPECIFIC OPTIONS --
--- Basic indent (Tree-sitter fallback)
-vim.opt.autoindent = true
--- Disable legacy indent engines (conflict with Tree-sitter)
-vim.opt.smartindent = false
-vim.opt.cindent = false
--- Filetype handling (Tree-sitter friendly)
-vim.cmd("filetype plugin on")     -- ftplugins (keymaps/options)
-vim.cmd("filetype indent off")    -- No legacy indents
+-- -- TREESITTER SPECIFIC OPTIONS --
+-- -- Basic indent (Tree-sitter fallback)
+-- vim.opt.autoindent = true
+-- -- Disable legacy indent engines (conflict with Tree-sitter)
+-- vim.opt.smartindent = false
+-- vim.opt.cindent = false
+-- -- Filetype handling (Tree-sitter friendly)
+-- vim.cmd("filetype plugin on")     -- ftplugins (keymaps/options)
+-- vim.cmd("filetype indent off")    -- No legacy indents
 
 -- Indentation
 vim.opt.expandtab = true -- convert tabs to spaces

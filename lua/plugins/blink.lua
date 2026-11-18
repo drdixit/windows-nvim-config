@@ -12,6 +12,9 @@ require('blink.cmp').setup({
   },
   sources = {
     default = { 'lsp', 'path', 'buffer' },
+    per_filetype = {
+      codecompanion = { "codecompanion" },
+    },
   },
   fuzzy = { implementation = "prefer_rust_with_warning" }
 })

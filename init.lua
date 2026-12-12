@@ -20,7 +20,6 @@ vim.pack.add({
   { src = 'https://github.com/meanderingprogrammer/render-markdown.nvim' },
   { src = 'https://www.github.com/olimorris/codecompanion.nvim', version = vim.version.range("^19.0.0") },
   { src = 'https://github.com/projekt0n/github-nvim-theme' },
-  { src = 'https://github.com/carlos-algms/agentic.nvim' },
 })
 -- vim.o.background = "light"
 -- vim.cmd.colorscheme("github_light_default")
@@ -38,8 +37,6 @@ require('plugins.blink')
 require('plugins.img-clip')
 require('plugins.render-markdown')
 require('plugins.codecompanion')
-require('plugins.agentic-nvim')
-
 
 
 vim.lsp.config('*', { root_markers = { '.git' } })
